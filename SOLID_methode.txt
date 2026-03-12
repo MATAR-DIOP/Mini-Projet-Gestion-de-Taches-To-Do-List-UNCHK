@@ -1,0 +1,30 @@
+     		Analyse de la conformité SOLID
+
+S - Single Responsibility Principle (Responsabilité Unique) :
+Nous avons extrait la logique métier du TaskController pour la placer dans un TaskService.
+Le Controller ne s'occupe que de la direction des requêtes (HTTP).
+Le Service s'occupe exclusivement de la manipulation des données (Ajouter, Modifier, Supprimer).
+
+O - Open/Closed Principle (Ouvert/Fermé) :
+
+En utilisant un TaskService, on décide si demain on souhaite ajouter une fonctionnalité
+ (comme envoyer un mail quand une tâche est finie),
+ on peut le faire dans le service sans toucher à la structure du contrôleur
+ ou de la base de données.
+
+L - Liskov Substitution Principle :
+
+L'utilisation des modèles Eloquent de Laravel garantit que nos objets Task se comportent de manière cohérente partout 
+dans l'application.
+
+I - Interface Segregation Principle :
+
+Bien que nous n'ayons pas créé de multiples interfaces complexes pour ce petit projet,
+ l'utilisation de TaskResource (DTO) permet de séparer la structure de données 
+envoyée au frontend de la structure interne de la base de données.
+
+D - Dependency Inversion Principle (Inversion de Dépendance) :
+
+C'est le point le plus visible : dans le constructeur du TaskController,
+ nous avons injecté le TaskService.
+ Le contrôleur dépend d'une abstraction (le service) et non d'une instance créée manuellement à l'intérieur des méthodes.
